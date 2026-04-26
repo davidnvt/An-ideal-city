@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: An ideal city (Leonardo da Vinci) | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        /* inline input style for summary */
+        .summary-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .summary-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+        </div>
+        <h1><i class="fas fa-city"></i> An ideal city</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 27-40</span>
+        </div>
+        <p><em>Leonardo da Vinci's ideal city was centuries ahead of its time</em></p>
+        <p>The word 'genius' is universally associated with the name of Leonardo da Vinci. A true Renaissance man, he embodied scientific spirit, artistic talent and humanist sensibilities. Five hundred years have passed since Leonardo died in his home at Château du Clos Lucé, outside Tours, France. Yet far from fading into insignificance, his thinking has carried down the centuries and still surprises today.</p>
+        <p>The Renaissance marked the transition from the 15th century to modernity and took place after the spread of the plague in the 14th century, which caused a global crisis resulting in some 200 million deaths across Europe and Asia. Today, the world is on the cusp of a climate crisis, which is predicted to cause widespread displacement, extinctions and death, if left unaddressed. Then, as now, radical solutions were called for to revolutionise the way people lived and safeguard humanity against catastrophe.</p>
+        <p>Around 1486 — after a pestilence that killed half the population in Milan, Italy — Leonardo turned his thoughts to urban planning problems. Following a typical Renaissance trend, he began to work on an 'ideal city' project, which — due to its excessive costs — would remain unfulfilled. Yet given that unsustainable urban models are a key cause of global climate change today, it's only natural to wonder how Leonardo might have changed the shape of modern cities.</p>
+        <p>Although the Renaissance is renowned as an era of incredible progress in art and architecture, it is rarely noted that the 15th century also marked the birth of urbanism as a true academic discipline. The rigour and method behind the conscious conception of a city had been largely missing in Western thought until the moment when prominent Renaissance men pushed forward large-scale urban projects in Italy, such as the reconfiguration of the town of Pienza and the expansion of the city of Ferrara. These works surely inspired Leonardo's decision to rethink the design of medieval cities; with their winding and overcrowded streets and with houses piled against one another.</p>
+        <p>It is not easy to identify a coordinated vision of Leonardo's ideal city because of his disordered way of working with notes and sketches. But from the largest collection of Leonardo's papers ever assembled, a series of innovative thoughts can be reconstructed regarding the foundation of a new city along the Ticino River, which runs from Switzerland into Italy and is 248 kilometres long. He designed the city for the easy transport of goods and clean urban spaces, and he wanted a comfortable and spacious city, with well-ordered streets and architecture. He recommended 'high, strong walls', with 'towers and battlements of all necessary and pleasant beauty'.</p>
+        <p>His plans for a modern and 'rational' city were consistent with Renaissance ideals. But, in keeping with his personality, Leonardo included several innovations in his urban design. Leonardo wanted the city to be built on several levels, linked with vertical outdoor staircases. This design can be seen in some of today's high-rise buildings but was unconventional at the time. Indeed, this idea of taking full advantage of the interior spaces wasn't implemented until the 1920s and 1930s, with the birth of the Modernist movement.</p>
+        <p>While in the upper layers of the city, people could walk undisturbed between elegant palaces and streets, the lower layer was the place for services, trade, transport and industry. But the true originality of Leonardo's vision was its fusion of architecture and engineering. Leonardo designed extensive hydraulic plants to create artificial canals throughout the city. The canals, regulated by clocks and basins, were supposed to make it easier for boats to navigate inland. Leonardo also thought that the width of the streets ought to match the average height of the adjacent houses: a rule still followed in many contemporary cities across Italy, to allow access to sun and reduce the risk of damage from earthquakes.</p>
+        <p>Although some of these features existed in Roman cities, before Leonardo's drawings there had never been a multi-level, compact modern city which was thoroughly technically conceived. Indeed, it wasn't until the 19th century that some of his ideas were applied. For example, the subdivision of the city by function — with services and infrastructures located in the lower levels and wide and well-ventilated boulevards and walkways above for residents — is an idea that can be found in Georges-Eugène Haussmann's renovation of Paris under Emperor Napoleon III between 1853 and 1870.</p>
+        <p>Today, Leonardo's ideas are not simply valid, they actually suggest a way forward for urban planning. Many scholars think that the compact city, built upwards instead of outwards, integrated with nature (especially water systems), with efficient transport infrastructure, could help modern cities become more efficient and sustainable. This is yet another reason why Leonardo was aligned so closely with modern urban planning and centuries ahead of his time.</p>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ----- CORRECT ANSWERS -----
+    const correctAnswers = {
+        // TRUE/FALSE/NOT GIVEN (27-33)
+        q27: "NOT GIVEN",
+        q28: "NOT GIVEN",
+        q29: "TRUE",
+        q30: "FALSE",
+        q31: "TRUE",
+        q32: "NOT GIVEN",
+        q33: "FALSE",
+        // Summary completion (34-40) ONE WORD ONLY
+        q34: "transport",
+        q35: "staircases",
+        q36: "engineering",
+        q37: "rule",
+        q38: "Roman",
+        q39: "Paris",
+        q40: "outwards"
+    };
+
+    // Helper: check answer (case-insensitive for gapfill, exact for TFNG)
+    function isAnswerCorrect(qId, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        const expected = correctAnswers[qId];
+        if (qId.startsWith('q') && (qId === 'q34' || qId === 'q35' || qId === 'q36' || qId === 'q37' || qId === 'q38' || qId === 'q39' || qId === 'q40')) {
+            // one word from passage – case-insensitive trim
+            return userVal.toString().trim().toLowerCase() === expected.toLowerCase();
+        }
+        // TFNG exact match (TRUE/FALSE/NOT GIVEN)
+        return userVal === expected;
+    }
+
+    // Detailed explanations for each question
+    function getExplanation(questionNum, qId, userVal, correctVal) {
+        const explanations = {
+            27: "Paragraph 1 mentions that 'genius' is universally associated with Leonardo, but there is NO information about when people first used that term (500 years ago or not). → NOT GIVEN.",
+            28: "Paragraph 2: plague caused 200M deaths; climate crisis may cause displacement & death, but there is no numerical comparison stating it will cause 'more deaths than the plague'. → NOT GIVEN.",
+            29: "Paragraph 2 directly states: 'Then, as now, radical solutions were called for...' → Challenges of the past (plague) compared to today's climate crisis → TRUE.",
+            30: "Paragraph 3: Leonardo worked on 'ideal city' project around 1486, but it 'would remain unfulfilled' → never constructed → FALSE.",
+            31: "Paragraph 3: 'unsustainable urban models are a key cause of global climate change today' → poor town planning is indeed a major contributor → TRUE.",
+            32: "Paragraph 4 mentions reconfiguration of Pienza and expansion of Ferrara, but NOTHING about local people fighting against those changes → NOT GIVEN.",
+            33: "Paragraph 5: 'It is not easy to identify a coordinated vision ... because of his disordered way of working with notes and sketches' → NOT neat/organized → FALSE.",
+            34: "Paragraph 5: 'He designed the city for the easy transport of goods' → the word needed is 'transport' (better transport for trade).",
+            35: "Paragraph 6: 'Leonardo wanted the city to be built on several levels, linked with vertical outdoor staircases' → feature seen today is 'staircases'.",
+            36: "Paragraph 7: 'true originality of Leonardo's vision was its fusion of architecture and engineering' → his expertise in 'engineering' (evident in artificial canals).",
+            37: "Paragraph 7: 'Leonardo also thought that the width of the streets ought to match the average height ... a rule still followed in many contemporary cities' → answer 'rule'.",
+            38: "Paragraph 8: 'Although some of these features existed in Roman cities' → 'Roman' times.",
+            39: "Paragraph 8: 'this idea can be found in Georges-Eugène Haussmann's renovation of Paris' → 'Paris' is the city redesigned in 19th century.",
+            40: "Final paragraph: 'compact city, built upwards instead of outwards' → building 'outwards' is no longer the best approach → 'outwards'."
+        };
+        return explanations[questionNum] || "Refer to the relevant part of the passage.";
+    }
+
+    let userAnswers = {
+        q27:"", q28:"", q29:"", q30:"", q31:"", q32:"", q33:"",
+        q34:"", q35:"", q36:"", q37:"", q38:"", q39:"", q40:""
+    };
+    let submitted = false;
+
+    // Render the entire quiz panel
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // True/False/Not Given (27-33)
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 27–33</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in the reading passage?<br><br>
+                In boxes <strong>27-33</strong> on your answer sheet, write:<br><br>
+                <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+            </div>`;
+        
+        const tfStatements = {
+            27: "People first referred to Leonardo da Vinci as a genius 500 years ago.",
+            28: "The current climate crisis is predicted to cause more deaths than the plague.",
+            29: "Some of the challenges we face today can be compared to those of earlier times.",
+            30: "Leonardo da Vinci's 'ideal city' was constructed in the 15th century.",
+            31: "Poor town planning is a major contributor to climate change.",
+            32: "In Renaissance times, local people fought against the changes to Pienza and Ferrara.",
+            33: "Leonardo da Vinci kept a neat, organised record of his designs."
+        };
+        
+        for (let i = 27; i <= 33; i++) {
+            const qKey = `q${i}`;
+            const selected = userAnswers[qKey] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // Summary completion (34-40) exactly as in the original prompt, with inline inputs
+        let summaryHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 34–40</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the summary below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                Write your answers in boxes <strong>34-40</strong> on your answer sheet.
+            </div>
+            <div style="font-size:0.75rem; line-height:1.7;">
+                <p><strong>Leonardo da Vinci's ideal city</strong></p>
+                <p>A collection of Leonardo da Vinci's paperwork reveals his design of a new city beside the Ticino River. This was to provide better <span class="summary-input"><input type="text" id="note-34" placeholder="34" ${submitted ? 'disabled' : ''} value="${userAnswers.q34}"></span> for trade and a less polluted environment. Although Leonardo da Vinci's city shared many of the ideals of his time, some of his innovations were considered unconventional in their design. They included features that can be seen in some tower blocks today, such as <span class="summary-input"><input type="text" id="note-35" placeholder="35" ${submitted ? 'disabled' : ''} value="${userAnswers.q35}"></span> on the exterior of a building.</p>
+                
+                <p>Leonardo da Vinci wasn't only an architect. His expertise in <span class="summary-input"><input type="text" id="note-36" placeholder="36" ${submitted ? 'disabled' : ''} value="${userAnswers.q36}"></span> was evident in his plans for artificial canals within his ideal city. He also believed that the height of houses should relate to the width of streets in case earthquakes occurred. The design of many cities in Italy today follows this <span class="summary-input"><input type="text" id="note-37" placeholder="37" ${submitted ? 'disabled' : ''} value="${userAnswers.q37}"></span>.</p>
+                
+                <p>While some cities from <span class="summary-input"><input type="text" id="note-38" placeholder="38" ${submitted ? 'disabled' : ''} value="${userAnswers.q38}"></span> times have aspects that can also be found in Leonardo's designs, his ideas weren't put into practice until long after his death. <span class="summary-input"><input type="text" id="note-39" placeholder="39" ${submitted ? 'disabled' : ''} value="${userAnswers.q39}"></span> is one example of a city that was redesigned in the 19th century in the way that Leonardo had envisaged. His ideas are also relevant to today's world, where building <span class="summary-input"><input type="text" id="note-40" placeholder="40" ${submitted ? 'disabled' : ''} value="${userAnswers.q40}"></span> no longer seems to be the best approach.</p>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+        
+        container.innerHTML = tfHtml + summaryHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        
+        // If not submitted, attach event listeners for dynamic update
+        if (!submitted) {
+            // Gap inputs 34-40
+            for (let i = 34; i <= 40; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            // TF radio buttons 27-33
+            for (let i = 27; i <= 33; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            // if already submitted, show evaluation again without needing to click (just render explanations)
+            evaluateQuiz(true);
+        }
+    }
+
+    function evaluateQuiz(skipScoreRecalc = false) {
+        submitted = true;
+        let score = 0;
+        // calculate score from 27 to 40
+        for (let i = 27; i <= 40; i++) {
+            const qid = `q${i}`;
+            if (isAnswerCorrect(qid, userAnswers[qid])) score++;
+        }
+        
+        // Show explanations for each TF (27-33)
+        for (let i = 27; i <= 33; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correctVal = correctAnswers[`q${i}`];
+                const isCor = (userAnswers[`q${i}`] === correctVal);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct: ${correctVal}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, `q${i}`, userVal, correctVal)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Explanations for summary completion (34-40)
+        let notesExpl = `<strong>📝 Summary (34–40) results:</strong><br>`;
+        for (let i = 34; i <= 40; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            let correctDisplay = correctAnswers[qid];
+            const ok = isAnswerCorrect(qid, userAnswers[qid]);
+            notesExpl += `<div style="margin-top: 8px;"><strong>${i}.</strong> Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: ${correctDisplay})</div>`;
+            notesExpl += `<div class="word-detail">💡 ${getExplanation(i, qid, userVal, correctAnswers[qid])}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExpl;
+            notesExpDiv.classList.add('show');
+        }
+        
+        document.getElementById('scoreDisplay').innerText = `${score} / 14`;
+        
+        // Disable all inputs & buttons (except reset)
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q27:"", q28:"", q29:"", q30:"", q31:"", q32:"", q33:"",
+            q34:"", q35:"", q36:"", q37:"", q38:"", q39:"", q40:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 14";
+    }
+
+    // Reset button listener
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
